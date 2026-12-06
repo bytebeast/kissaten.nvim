@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.1.3 (2026-12-06)
+
+### Bug Fixes
+
+- **snacks**: blend rainbow indent guides at 0.25
+
+### Documentation
+
+- **snacks**: recipe for subtler depth-colored indent guides
+
+<!-- also in this release: chore -->
+
 ## v1.1.2 (2026-11-28)
 
 ### Bug Fixes
