@@ -9,7 +9,11 @@
 Tokyonight's crisp structure, Catppuccin's warm accents, and every syntax color
 checked for contrast.<br>
 
+</div>
+
 ### [Try every style live on the website](https://bytebeast.github.io/kissaten.nvim/)
+
+</div>
 
 <br>
 
