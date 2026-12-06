@@ -279,16 +279,16 @@ string as shorthand for a link: >lua
 <
                                                        *kissaten-indent-guides*
 snacks indent guides colored by depth (`indent.indent.hl` set to
-`SnacksIndent1`, `SnacksIndent2`, ...) blend the scope colors 40% toward the
-background. To make them subtler: >lua
+`SnacksIndent1`, `SnacksIndent2`, ...) mix 25% of the scope colors into the
+background, so they sit near the plain indent guide's contrast in every
+style. For stronger guides (0.4 was the old default): >lua
   on_highlights = function(hl, c)
     local blend = require("kissaten.util").blend
     for i, color in ipairs(c.scopes) do
-      hl["SnacksIndent" .. i] = { fg = blend(color, c.bg, 0.25), nocombine = true }
+      hl["SnacksIndent" .. i] = { fg = blend(color, c.bg, 0.4), nocombine = true }
     end
   end,
 <
-At 0.25 they sit near the plain indent guide's contrast in every style.
 `c.scopes` follows `rainbow`, so with "dimmed" they get a little fainter
 than the plain guide.
 
