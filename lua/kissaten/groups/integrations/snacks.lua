@@ -129,7 +129,7 @@ function M.get(c, opts)
   hl.SnacksNotifierHistoryDateTime = { fg = c.comment }
 
   for i, color in ipairs(c.scopes) do -- follows the `rainbow` option
-    hl["SnacksIndent" .. i] = { fg = Util.blend(color, c.bg, 0.4), nocombine = true }
+    hl["SnacksIndent" .. i] = { fg = Util.blend(color, c.bg, 0.25), nocombine = true }
   end
   return hl
 end

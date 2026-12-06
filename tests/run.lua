@@ -1482,7 +1482,7 @@ test("rainbow: vivid, dimmed and mono brackets", function()
   load("evening", { rainbow = "mono" })
   local c = require("kissaten").colors()
   eq(hex(hl("RainbowDelimiterRed").fg), c.brackets.red, "rainbow-delimiters follows")
-  eq(hex(hl("SnacksIndent1").fg), Util.blend(c.scopes[1], c.bg, 0.4), "snacks rainbow indent follows")
+  eq(hex(hl("SnacksIndent1").fg), Util.blend(c.scopes[1], c.bg, 0.25), "snacks rainbow indent follows")
 end)
 
 test("popups stand out from the editor on every style, even without borders", function()
