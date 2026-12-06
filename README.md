@@ -303,6 +303,12 @@ return {
       -- Recolor anything (see README "Overrides and recipes"):
       -- on_colors = function(c) c.syn.parameter = c.yellow end,
       -- on_highlights = function(hl, c) hl.CursorLineNr = { fg = c.orange, bold = true } end,
+      -- Subtler snacks indent guides by depth (README "Subtler depth-colored indent guides"):
+      -- on_highlights = function(hl, c)
+      --   for i, color in ipairs(c.scopes) do
+      --     hl["SnacksIndent" .. i] = { fg = require("kissaten.util").blend(color, c.bg, 0.25), nocombine = true }
+      --   end
+      -- end,
     },
   },
   {
@@ -622,6 +628,38 @@ opts = {
 Applies to
 [rainbow-delimiters.nvim](https://github.com/HiPhish/rainbow-delimiters.nvim)
 and snacks' rainbow indent scopes. Markdown headings keep their colors.
+</details>
+
+<details>
+<summary><b>Subtler depth-colored indent guides (snacks)</b></summary>
+
+snacks colors indent guides by depth when you point it at kissaten's
+`SnacksIndent1` to `SnacksIndent8` (on `folke/snacks.nvim`):
+
+```lua
+opts = { indent = { indent = { hl = { "SnacksIndent1", "SnacksIndent2", "SnacksIndent3" } } } }
+```
+
+These blend the scope colors 40% toward the background, which can feel loud on
+guides drawn on every line. To soften them, blend further:
+
+```lua
+opts = {
+  on_highlights = function(hl, c)
+    local blend = require("kissaten.util").blend
+    for i, color in ipairs(c.scopes) do
+      hl["SnacksIndent" .. i] = { fg = blend(color, c.bg, 0.25), nocombine = true }
+    end
+  end,
+}
+```
+
+At `0.25` they sit near the plain indent guide's contrast in every style, light
+included (1.45 to 1.9:1, plain is 1.46 to 1.63), and keep a hint of color. Use
+`0.2` for fainter, `0.3` for stronger.
+
+`c.scopes` follows `rainbow`, so the two stack. With `"dimmed"` the faintest
+guides drop a little below the plain one (1.33:1); `"mono"` stays close to it.
 </details>
 
 <details>
