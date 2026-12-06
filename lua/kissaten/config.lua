@@ -2,6 +2,7 @@
 local M = {}
 
 M.version = "1.1.2" -- x-release-please-version
+M.author = "github.com/bytebeast"
 
 M.styles = { "morning", "afternoon", "evening", "midnight", "graveyard" }
 
