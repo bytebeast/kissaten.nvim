@@ -1343,6 +1343,23 @@ test("accent: every accent works on every style, badges stay readable", function
   truthy(#warnings == 1 and warnings[1].msg:find("accent"), "unknown accent warns")
 end)
 
+-- Nvim 0.13 defaults link StatusLineRemote to DiffAdd (a diff tint in the
+-- statusline) and MCursor to CurSearch (extra cursors look like a search match).
+test("StatusLineRemote and MCursor: themed in every style and accent", function()
+  for _, style in ipairs(styles) do
+    for _, accent in ipairs(require("kissaten.config").accents) do
+      load(style, { accent = accent })
+      local where = style .. "/" .. accent
+      local remote, bg = hl("StatusLineRemote"), hl("StatusLine").bg
+      eq(remote.bg, bg, where .. ": hostname sits on the statusline")
+      local ratio = Util.contrast(hex(remote.fg), hex(bg))
+      truthy(ratio >= 4.5, ("%s: hostname text %.2f"):format(where, ratio))
+      local mc = hl("MCursor").bg
+      truthy(mc and mc ~= hl("CurSearch").bg and mc ~= hl("Cursor").bg, where .. ": multicursor stands apart")
+    end
+  end
+end)
+
 test("badges: text on every colored badge meets 4.5:1 in every style", function()
   for _, style in ipairs(styles) do
     load(style)

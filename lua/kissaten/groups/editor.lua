@@ -26,6 +26,8 @@ function M.get(c, opts)
     CursorIM              = "Cursor",
     TermCursor            = { fg = c.bg, bg = c.fg },
     TermCursorNC          = { fg = c.bg, bg = c.overlay0 },
+    -- teal, not ui.accent: accent may be orange, the CurSearch color
+    MCursor               = { fg = c.ui.on_badge, bg = c.teal },
     CursorLine            = { bg = ui.bg_cursorline },
     CursorColumn          = { bg = ui.bg_cursorline },
     ColorColumn           = { bg = c.mantle },
@@ -82,6 +84,7 @@ function M.get(c, opts)
                               or { fg = c.comment, bg = ui.bg_statusline },
     StatusLineTerm        = "StatusLine",
     StatusLineTermNC      = "StatusLineNC",
+    StatusLineRemote      = { fg = ui.accent, bg = ui.bg_statusline, bold = true },
     TabLine               = { fg = c.comment, bg = c.mantle },
     TabLineFill           = { bg = opts.transparent and c.none or c.crust },
     TabLineSel            = { fg = c.ui.on_badge, bg = ui.accent, bold = true },
