@@ -133,6 +133,7 @@ hi LspReferenceTarget guibg=#323650 gui=bold cterm=NONE
 hi LspReferenceText guibg=#323650 gui=NONE cterm=NONE
 hi LspReferenceWrite guibg=#4f445c gui=NONE cterm=NONE
 hi LspSignatureActiveParameter guifg=#f7a46f guibg=#323650 gui=bold cterm=NONE
+hi MCursor guifg=#13141f guibg=#7fd8c8 gui=NONE cterm=NONE
 hi Macro guifg=#f5bde6 gui=NONE cterm=NONE
 hi MatchParen guifg=#f7a46f guibg=#3f4463 gui=bold cterm=NONE
 hi ModeMsg guifg=#aeb7dc gui=bold cterm=NONE
@@ -180,6 +181,7 @@ hi SpellRare guisp=#7fd8c8 gui=undercurl cterm=NONE
 hi Statement guifg=#c3a6ff gui=italic cterm=NONE
 hi StatusLine guifg=#aeb7dc guibg=#191a2a gui=NONE cterm=NONE
 hi StatusLineNC guifg=#7f87b0 guibg=#191a2a gui=NONE cterm=NONE
+hi StatusLineRemote guifg=#82aaff guibg=#191a2a gui=bold cterm=NONE
 hi! link StatusLineTerm StatusLine
 hi! link StatusLineTermNC StatusLineNC
 hi! link StderrMsg ErrorMsg
