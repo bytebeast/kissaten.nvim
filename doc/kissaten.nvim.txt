@@ -69,6 +69,7 @@ Defaults: >lua
     saturation = 1,           -- 0 (greys) .. 1 (full color), contrast kept
     accent = "blue",          -- UI accent: any palette accent name
     rainbow = "vivid",        -- "vivid" | "dimmed" | "mono"
+    indent_blend = 0.25,      -- snacks depth-colored indent guides, 0..1
     borderless = false,       -- pickers framed by shade, not lines
     rainbow_variables = false, -- a color per variable/parameter (LSP)
     diagnostics = {
@@ -279,15 +280,11 @@ string as shorthand for a link: >lua
 <
                                                        *kissaten-indent-guides*
 snacks indent guides colored by depth (`indent.indent.hl` set to
-`SnacksIndent1`, `SnacksIndent2`, ...) mix 25% of the scope colors into the
-background, so they sit near the plain indent guide's contrast in every
-style. For stronger guides (0.4 was the old default): >lua
-  on_highlights = function(hl, c)
-    local blend = require("kissaten.util").blend
-    for i, color in ipairs(c.scopes) do
-      hl["SnacksIndent" .. i] = { fg = blend(color, c.bg, 0.4), nocombine = true }
-    end
-  end,
+`SnacksIndent1`, `SnacksIndent2`, ...) mix `indent_blend` (default 0.25) of
+the scope colors into the background, from 0 (background) to 1 (full color),
+so they sit near the plain indent guide's contrast in every style. For
+stronger guides: >lua
+  indent_blend = 0.4,
 <
 `c.scopes` follows `rainbow`, so with "dimmed" they get a little fainter
 than the plain guide.
