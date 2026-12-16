@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.0 (2026-12-16)
+
+### Features
+
+- **snacks**: make depth-colored indent guide blend configurable
+
 ## v1.2.0 (2026-12-09)
 
 ### Features
