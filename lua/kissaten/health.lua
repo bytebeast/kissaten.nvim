@@ -76,6 +76,7 @@ function M.check()
     "saturation",
     "accent",
     "rainbow",
+    "indent_blend",
     "borderless",
     "inlay_hints",
     "rainbow_variables",

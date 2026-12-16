@@ -248,6 +248,7 @@ return {
       accent = "blue",
       -- Rainbow brackets and indent scopes: "vivid" | "dimmed" | "mono" (greys)
       rainbow = "vivid",
+      indent_blend = 0.25, -- scope color in snacks' depth-colored indent guides, 0..1
       borderless = false, -- true: pickers without border lines, framed by shade
       -- (how options combine: README "Combining options")
 
@@ -357,6 +358,7 @@ require("kissaten").setup({
   saturation = 1,             -- 0 (greys) .. 1 (full color); contrast is kept
   accent = "blue",            -- UI accent: any palette accent name
   rainbow = "vivid",          -- brackets and indent scopes: "vivid" | "dimmed" | "mono"
+  indent_blend = 0.25,        -- scope color in snacks' depth-colored indent guides, 0..1
   borderless = false,         -- pickers framed by shade instead of border lines
   rainbow_variables = false,  -- a color per local variable and parameter (LSP)
 
@@ -634,20 +636,13 @@ snacks colors indent guides by depth when you point it at kissaten's
 opts = { indent = { indent = { hl = { "SnacksIndent1", "SnacksIndent2", "SnacksIndent3" } } } }
 ```
 
-These mix 25% of each scope color into the background, so they sit near the
-plain indent guide's contrast in every style, light included (1.45 to 1.9:1,
-plain is 1.46 to 1.63), and keep a hint of color. For stronger guides, blend
-more of the color in (`0.4` was the old default):
+These mix 25% of each scope color into the background (`indent_blend`), so
+they sit near the plain indent guide's contrast in every style, light included
+(1.45 to 1.9:1, plain is 1.46 to 1.63), and keep a hint of color. For stronger
+guides, blend more of the color in (`0.4` reads 1.9 to 2.9:1):
 
 ```lua
-opts = {
-  on_highlights = function(hl, c)
-    local blend = require("kissaten.util").blend
-    for i, color in ipairs(c.scopes) do
-      hl["SnacksIndent" .. i] = { fg = blend(color, c.bg, 0.4), nocombine = true }
-    end
-  end,
-}
+opts = { indent_blend = 0.4 } -- 0 = background, 1 = full scope color
 ```
 
 `c.scopes` follows `rainbow`, so the two stack. With `"dimmed"` the faintest

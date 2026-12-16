@@ -68,6 +68,9 @@ M.defaults = {
   ---   "mono"    shades of grey from bright to dim by nesting depth
   ---@type "vivid"|"dimmed"|"mono"
   rainbow = "vivid",
+  --- How much scope color snacks' depth-colored indent guides
+  --- (SnacksIndent1..8) get, from 0 (background) to 1 (full color).
+  indent_blend = 0.25,
 
   --- Give every local variable and parameter its own color, as in
   --- JetBrains IDEs (semantic highlighting). Needs an LSP with semantic
@@ -199,6 +202,7 @@ local rules = {
   { "saturation", function(v) return type(v) == "number" and v == v and v >= 0 and v <= 1 end, "a number from 0 to 1" },
   { "accent", one_of(M.accents), "a palette accent (" .. table.concat(M.accents, ", ") .. ")" },
   { "rainbow", one_of({ "vivid", "dimmed", "mono" }), '"vivid", "dimmed" or "mono"' },
+  { "indent_blend", function(v) return type(v) == "number" and v == v and v >= 0 and v <= 1 end, "a number from 0 to 1" },
   { "diagnostics", is_table, "table" },
   { "diagnostics.underline", function(v) return v == false or v == "undercurl" or v == "underline" end, '"undercurl", "underline" or false' },
   { "diagnostics.virtual_text", one_of({ "tinted", "plain" }), '"tinted" or "plain"' },

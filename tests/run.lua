@@ -1502,6 +1502,15 @@ test("rainbow: vivid, dimmed and mono brackets", function()
   eq(hex(hl("SnacksIndent1").fg), Util.blend(c.scopes[1], c.bg, 0.25), "snacks rainbow indent follows")
 end)
 
+test("indent_blend: sets how much scope color snacks indent guides get", function()
+  load("evening", { indent_blend = 0.4 })
+  local c = require("kissaten").colors()
+  eq(hex(hl("SnacksIndent1").fg), Util.blend(c.scopes[1], c.bg, 0.4), "custom blend")
+  load("evening", { indent_blend = 1.5 })
+  truthy(#warnings == 1 and warnings[1].msg:find("indent_blend"), "out-of-range indent_blend warns")
+  eq(hex(hl("SnacksIndent1").fg), Util.blend(c.scopes[1], c.bg, 0.25), "and falls back to 0.25")
+end)
+
 test("popups stand out from the editor on every style, even without borders", function()
   for _, style in ipairs(styles) do
     local c = colors(style)
